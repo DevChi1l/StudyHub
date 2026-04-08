@@ -1,5 +1,17 @@
 import { useState } from 'react';
 import { loginUser, registerUser } from '../services/api';
+import {
+  GraduationCap,
+  CheckSquare,
+  StickyNote,
+  Timer,
+  BarChart3,
+  LogIn,
+  Rocket,
+  User,
+  Mail,
+  Lock,
+} from 'lucide-react';
 
 const Login = ({ onLogin }) => {
   const [isRegister, setIsRegister] = useState(false);
@@ -28,12 +40,8 @@ const Login = ({ onLogin }) => {
       }
 
       const { token, _id, name: userName, email: userEmail } = response.data;
-
-      // Store token and user info
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify({ _id, name: userName, email: userEmail }));
-
-      // Notify App component
       onLogin({ _id, name: userName, email: userEmail });
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong. Please try again.');
@@ -47,16 +55,18 @@ const Login = ({ onLogin }) => {
       <div className="login-container">
         {/* Left side — branding */}
         <div className="login-hero">
-          <div className="login-hero__icon">🎓</div>
+          <div className="login-hero__icon">
+            <GraduationCap size={56} />
+          </div>
           <h1 className="login-hero__title">StudyHub</h1>
           <p className="login-hero__subtitle">
             Your personal productivity dashboard for academic success
           </p>
           <div className="login-hero__features">
-            <div className="login-hero__feature">✅ Manage Tasks</div>
-            <div className="login-hero__feature">📝 Take Notes</div>
-            <div className="login-hero__feature">⏱️ Track Study Time</div>
-            <div className="login-hero__feature">📊 View Analytics</div>
+            <div className="login-hero__feature"><CheckSquare size={16} style={{ marginRight: 8 }} /> Manage Tasks</div>
+            <div className="login-hero__feature"><StickyNote size={16} style={{ marginRight: 8 }} /> Take Notes</div>
+            <div className="login-hero__feature"><Timer size={16} style={{ marginRight: 8 }} /> Track Study Time</div>
+            <div className="login-hero__feature"><BarChart3 size={16} style={{ marginRight: 8 }} /> View Analytics</div>
           </div>
         </div>
 
@@ -73,14 +83,17 @@ const Login = ({ onLogin }) => {
 
           {error && (
             <div className="login-error" id="auth-error">
-              ⚠️ {error}
+              {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} id="auth-form">
             {isRegister && (
               <div className="form-group">
-                <label className="form-label" htmlFor="name">Full Name</label>
+                <label className="form-label" htmlFor="name">
+                  <User size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+                  Full Name
+                </label>
                 <input
                   className="form-input"
                   type="text"
@@ -94,7 +107,10 @@ const Login = ({ onLogin }) => {
             )}
 
             <div className="form-group">
-              <label className="form-label" htmlFor="email">Email</label>
+              <label className="form-label" htmlFor="email">
+                <Mail size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+                Email
+              </label>
               <input
                 className="form-input"
                 type="email"
@@ -108,7 +124,10 @@ const Login = ({ onLogin }) => {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="password">Password</label>
+              <label className="form-label" htmlFor="password">
+                <Lock size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+                Password
+              </label>
               <input
                 className="form-input"
                 type="password"
@@ -129,10 +148,10 @@ const Login = ({ onLogin }) => {
               id="auth-submit-btn"
             >
               {loading
-                ? '⏳ Please wait...'
+                ? 'Please wait...'
                 : isRegister
-                  ? '🚀 Create Account'
-                  : '🔓 Log In'}
+                  ? <><Rocket size={18} /> Create Account</>
+                  : <><LogIn size={18} /> Log In</>}
             </button>
           </form>
 

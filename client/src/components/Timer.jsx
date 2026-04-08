@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Play, Pause, RotateCcw, Clock, Trash2, BookOpen } from 'lucide-react';
 
 const Timer = () => {
   const [seconds, setSeconds] = useState(0);
@@ -9,20 +10,17 @@ const Timer = () => {
   });
   const intervalRef = useRef(null);
 
-  // Timer logic
   useEffect(() => {
     if (isRunning) {
       intervalRef.current = setInterval(() => {
         setSeconds((prev) => prev + 1);
       }, 1000);
     }
-
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, [isRunning]);
 
-  // Save sessions to localStorage
   useEffect(() => {
     localStorage.setItem('studySessions', JSON.stringify(sessions));
   }, [sessions]);
@@ -35,18 +33,16 @@ const Timer = () => {
   };
 
   const handleStart = () => setIsRunning(true);
-
   const handlePause = () => setIsRunning(false);
 
   const handleReset = () => {
-    // Save session if there was time
     if (seconds > 0) {
       const newSession = {
         id: Date.now(),
         duration: seconds,
         date: new Date().toISOString(),
       };
-      setSessions([newSession, ...sessions.slice(0, 19)]); // Keep last 20
+      setSessions([newSession, ...sessions.slice(0, 19)]);
     }
     setIsRunning(false);
     setSeconds(0);
@@ -57,7 +53,6 @@ const Timer = () => {
     localStorage.removeItem('studySessions');
   };
 
-  // Calculate total study time
   const totalStudyTime = sessions.reduce((sum, s) => sum + s.duration, 0);
 
   const formatDate = (dateStr) => {
@@ -73,14 +68,16 @@ const Timer = () => {
   return (
     <div id="timer-page">
       <div className="page-header" style={{ textAlign: 'center' }}>
-        <h1 className="page-header__title">⏱️ Study Timer</h1>
+        <h1 className="page-header__title">
+          <Clock size={28} style={{ verticalAlign: 'middle', marginRight: 10 }} />
+          Study Timer
+        </h1>
         <p className="page-header__subtitle">
-          Track your study sessions — Total: {formatTime(totalStudyTime)}
+          Track your study sessions &mdash; Total: {formatTime(totalStudyTime)}
         </p>
       </div>
 
       <div className="timer-container">
-        {/* Timer Display */}
         <div className={`timer-display ${isRunning ? 'timer--running' : ''}`} id="timer-display">
           <div className="timer-ring" />
           <div
@@ -95,20 +92,19 @@ const Timer = () => {
           <div style={{ textAlign: 'center' }}>
             <div className="timer-time" id="timer-time">{formatTime(seconds)}</div>
             <div className="timer-label">
-              {isRunning ? '🔴 Studying...' : seconds > 0 ? '⏸️ Paused' : '⏳ Ready'}
+              {isRunning ? 'Studying...' : seconds > 0 ? 'Paused' : 'Ready'}
             </div>
           </div>
         </div>
 
-        {/* Controls */}
         <div className="timer-controls" id="timer-controls">
           {!isRunning ? (
             <button className="btn btn--primary" onClick={handleStart} id="timer-start-btn">
-              ▶️ {seconds > 0 ? 'Resume' : 'Start'}
+              <Play size={18} /> {seconds > 0 ? 'Resume' : 'Start'}
             </button>
           ) : (
             <button className="btn btn--secondary" onClick={handlePause} id="timer-pause-btn">
-              ⏸️ Pause
+              <Pause size={18} /> Pause
             </button>
           )}
           <button
@@ -117,21 +113,19 @@ const Timer = () => {
             disabled={seconds === 0 && !isRunning}
             id="timer-reset-btn"
           >
-            🔄 Reset & Save
+            <RotateCcw size={18} /> Reset &amp; Save
           </button>
         </div>
 
-        {/* Session History */}
         {sessions.length > 0 && (
           <div className="timer-sessions card" id="session-history">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-md)' }}>
-              <div className="timer-sessions__title">📚 Session History</div>
-              <button
-                className="btn btn--ghost btn--sm"
-                onClick={handleClearSessions}
-                id="clear-sessions-btn"
-              >
-                🗑️ Clear All
+              <div className="timer-sessions__title">
+                <BookOpen size={18} style={{ verticalAlign: 'middle', marginRight: 8 }} />
+                Session History
+              </div>
+              <button className="btn btn--ghost btn--sm" onClick={handleClearSessions} id="clear-sessions-btn">
+                <Trash2 size={14} /> Clear All
               </button>
             </div>
             {sessions.map((session) => (

@@ -1,9 +1,9 @@
 import { useLocation } from 'react-router-dom';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 
 const Navbar = ({ darkMode, setDarkMode, sidebarOpen, setSidebarOpen, user }) => {
   const location = useLocation();
 
-  // Derive page title from route
   const getPageTitle = () => {
     switch (location.pathname) {
       case '/': return 'Dashboard';
@@ -23,7 +23,7 @@ const Navbar = ({ darkMode, setDarkMode, sidebarOpen, setSidebarOpen, user }) =>
           id="hamburger-toggle"
           aria-label="Toggle sidebar"
         >
-          {sidebarOpen ? '✕' : '☰'}
+          {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
         <h1 className="navbar__title">{getPageTitle()}</h1>
       </div>
@@ -44,7 +44,7 @@ const Navbar = ({ darkMode, setDarkMode, sidebarOpen, setSidebarOpen, user }) =>
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           aria-label="Toggle theme"
         >
-          {darkMode ? '☀️' : '🌙'}
+          {darkMode ? <Sun size={18} /> : <Moon size={18} />}
         </button>
       </div>
     </nav>

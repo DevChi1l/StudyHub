@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getNotes, createNote, updateNote, deleteNote } from '../services/api';
+import { Plus, X, Pencil, Trash2, Save, BookOpen } from 'lucide-react';
 
 const Notes = () => {
   const [notes, setNotes] = useState([]);
@@ -29,7 +30,6 @@ const Notes = () => {
   const handleCreate = async (e) => {
     e.preventDefault();
     if (!newContent.trim()) return;
-
     try {
       const { data } = await createNote(newContent.trim());
       setNotes([data, ...notes]);
@@ -57,7 +57,6 @@ const Notes = () => {
   const handleSaveEdit = async (e) => {
     e.preventDefault();
     if (!editContent.trim()) return;
-
     try {
       const { data } = await updateNote(editingNote, { content: editContent.trim() });
       setNotes(notes.map((n) => (n._id === editingNote ? data : n)));
@@ -90,7 +89,10 @@ const Notes = () => {
     <div id="notes-page">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 className="page-header__title">📝 Notes</h1>
+          <h1 className="page-header__title">
+            <BookOpen size={28} style={{ verticalAlign: 'middle', marginRight: 10 }} />
+            Notes
+          </h1>
           <p className="page-header__subtitle">
             {notes.length} {notes.length === 1 ? 'note' : 'notes'} saved
           </p>
@@ -100,11 +102,10 @@ const Notes = () => {
           onClick={() => setShowForm(!showForm)}
           id="new-note-btn"
         >
-          {showForm ? '✕ Cancel' : '➕ New Note'}
+          {showForm ? <><X size={16} /> Cancel</> : <><Plus size={16} /> New Note</>}
         </button>
       </div>
 
-      {/* New Note Form */}
       {showForm && (
         <form
           className="card"
@@ -127,13 +128,12 @@ const Notes = () => {
               {newContent.length}/2000
             </span>
             <button className="btn btn--primary" type="submit" disabled={!newContent.trim()} id="save-note-btn">
-              💾 Save Note
+              <Save size={16} /> Save Note
             </button>
           </div>
         </form>
       )}
 
-      {/* Loading */}
       {loading && (
         <div className="notes-grid">
           {[1, 2, 3, 4].map((i) => (
@@ -142,14 +142,15 @@ const Notes = () => {
         </div>
       )}
 
-      {/* Notes Grid */}
       {!loading && (
         <div className="notes-grid" id="notes-grid">
           {notes.length === 0 ? (
             <div className="empty-state" style={{ gridColumn: '1 / -1' }}>
-              <div className="empty-state__icon">📒</div>
+              <div className="empty-state__icon">
+                <BookOpen size={56} strokeWidth={1} />
+              </div>
               <div className="empty-state__text">No notes yet</div>
-              <div className="empty-state__sub">Click "New Note" to get started!</div>
+              <div className="empty-state__sub">Click &ldquo;New Note&rdquo; to get started!</div>
             </div>
           ) : (
             notes.map((note) => (
@@ -165,11 +166,7 @@ const Notes = () => {
                     />
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <button className="btn btn--primary btn--sm" type="submit">Save</button>
-                      <button
-                        className="btn btn--secondary btn--sm"
-                        type="button"
-                        onClick={() => setEditingNote(null)}
-                      >
+                      <button className="btn btn--secondary btn--sm" type="button" onClick={() => setEditingNote(null)}>
                         Cancel
                       </button>
                     </div>
@@ -180,19 +177,11 @@ const Notes = () => {
                     <div className="note-card__footer">
                       <span className="note-card__date">{formatDate(note.createdAt)}</span>
                       <div className="note-card__actions">
-                        <button
-                          className="btn btn--ghost btn--icon"
-                          onClick={() => handleEdit(note)}
-                          title="Edit note"
-                        >
-                          ✏️
+                        <button className="btn btn--ghost btn--icon" onClick={() => handleEdit(note)} title="Edit note">
+                          <Pencil size={15} />
                         </button>
-                        <button
-                          className="btn btn--ghost btn--icon"
-                          onClick={() => handleDelete(note._id)}
-                          title="Delete note"
-                        >
-                          🗑️
+                        <button className="btn btn--ghost btn--icon" onClick={() => handleDelete(note._id)} title="Delete note">
+                          <Trash2 size={15} />
                         </button>
                       </div>
                     </div>
@@ -204,7 +193,7 @@ const Notes = () => {
         </div>
       )}
 
-      {error && <div className="toast toast--error">⚠️ {error}</div>}
+      {error && <div className="toast toast--error">⚠ {error}</div>}
     </div>
   );
 };

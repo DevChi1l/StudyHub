@@ -1,3 +1,5 @@
+import { Check, Pencil, Trash2 } from 'lucide-react';
+
 const TaskItem = ({ task, onToggle, onDelete, onEdit }) => {
   const formatDate = (dateStr) => {
     const date = new Date(dateStr);
@@ -22,7 +24,7 @@ const TaskItem = ({ task, onToggle, onDelete, onEdit }) => {
         tabIndex={0}
         onKeyDown={(e) => e.key === 'Enter' && onToggle(task._id, !task.completed)}
       >
-        {task.completed ? '✓' : ''}
+        {task.completed && <Check size={14} strokeWidth={3} />}
       </div>
 
       <span className="task-item__title">{task.title}</span>
@@ -35,7 +37,7 @@ const TaskItem = ({ task, onToggle, onDelete, onEdit }) => {
           title="Edit task"
           aria-label="Edit task"
         >
-          ✏️
+          <Pencil size={15} />
         </button>
         <button
           className="btn btn--ghost btn--icon"
@@ -43,7 +45,7 @@ const TaskItem = ({ task, onToggle, onDelete, onEdit }) => {
           title="Delete task"
           aria-label="Delete task"
         >
-          🗑️
+          <Trash2 size={15} />
         </button>
       </div>
     </div>

@@ -1,11 +1,19 @@
 import { NavLink } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  CheckSquare,
+  StickyNote,
+  Timer,
+  GraduationCap,
+  LogOut,
+} from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose, user, onLogout }) => {
   const navItems = [
-    { path: '/', icon: '📊', label: 'Dashboard' },
-    { path: '/tasks', icon: '✅', label: 'Tasks' },
-    { path: '/notes', icon: '📝', label: 'Notes' },
-    { path: '/timer', icon: '⏱️', label: 'Study Timer' },
+    { path: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/tasks', icon: CheckSquare, label: 'Tasks' },
+    { path: '/notes', icon: StickyNote, label: 'Notes' },
+    { path: '/timer', icon: Timer, label: 'Study Timer' },
   ];
 
   return (
@@ -18,7 +26,9 @@ const Sidebar = ({ isOpen, onClose, user, onLogout }) => {
 
       <aside className={`sidebar ${isOpen ? 'sidebar--open' : ''}`} id="sidebar">
         <div className="sidebar__logo">
-          <div className="sidebar__logo-icon">🎓</div>
+          <div className="sidebar__logo-icon">
+            <GraduationCap size={24} />
+          </div>
           <div className="sidebar__logo-text">
             StudyHub
             <span>Productivity Dashboard</span>
@@ -26,21 +36,26 @@ const Sidebar = ({ isOpen, onClose, user, onLogout }) => {
         </div>
 
         <nav className="sidebar__nav">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `sidebar__link ${isActive ? 'active' : ''}`
-              }
-              onClick={onClose}
-              end={item.path === '/'}
-              id={`nav-${item.label.toLowerCase().replace(/\s/g, '-')}`}
-            >
-              <span className="sidebar__link-icon">{item.icon}</span>
-              {item.label}
-            </NavLink>
-          ))}
+          {navItems.map((item) => {
+            const IconComponent = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `sidebar__link ${isActive ? 'active' : ''}`
+                }
+                onClick={onClose}
+                end={item.path === '/'}
+                id={`nav-${item.label.toLowerCase().replace(/\s/g, '-')}`}
+              >
+                <span className="sidebar__link-icon">
+                  <IconComponent size={20} />
+                </span>
+                {item.label}
+              </NavLink>
+            );
+          })}
         </nav>
 
         {/* User Profile & Logout */}
@@ -60,13 +75,13 @@ const Sidebar = ({ isOpen, onClose, user, onLogout }) => {
               onClick={onLogout}
               id="logout-btn"
             >
-              🚪 Logout
+              <LogOut size={15} /> Logout
             </button>
           </div>
         )}
 
         <div className="sidebar__footer">
-          © 2026 StudyHub — VIT Project
+          &copy; 2026 StudyHub &mdash; VIT Project
         </div>
       </aside>
     </>
