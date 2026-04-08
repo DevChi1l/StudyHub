@@ -162,7 +162,7 @@ Client runs on `http://localhost:5173`
 
 ## 📄 License
 
-This project is built for academic purposes as part of the VIT Web Technologies course.
+This project is built for academic purposes as part of the  Web Technologies course.
 
 ---
 
